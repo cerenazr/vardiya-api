@@ -1,0 +1,15 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: 10
+  url: <%= ENV.fetch("DATABASE_URL") { "postgres://ceren:StrongPass!123@localhost:5432/vardiya_api_development" } %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  url: <%= ENV.fetch("DATABASE_URL_TEST") { "postgres://ceren:StrongPass!123@localhost:5432/vardiya_api_test" } %>
+
+production:
+  <<: *default
